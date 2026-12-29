@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#52765b" />
+    <meta name="description" content="Organize despesas e rateio da confraternização, mesmo offline." />
+    <title>Rateio | Confraternização</title>
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link href="manifest.webmanifest" rel="manifest" />
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+    <script type="importmap"></script>
+</head>
+<body>
+    <div id="app"><div class="loading-progress-text">Abrindo o Rateio…</div></div>
+    <div id="blazor-error-ui">Ocorreu um erro. <a href="." class="reload">Recarregar</a><span class="dismiss">×</span></div>
+    <script type="module" src="js/storage.js"></script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+    <script>navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });</script>
+</body>
+</html>

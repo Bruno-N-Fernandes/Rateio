@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/Rateio.BlazorApp/">
+    <Project Path="Rateio.BlazorApp/Rateio.csproj" />
+  </Folder>
+</Solution>

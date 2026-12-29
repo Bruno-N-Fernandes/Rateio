@@ -1,0 +1,137 @@
+# PRD — Rateio de Confraternização
+
+## 1. Visão geral
+
+Aplicação SPA Blazor WebAssembly para organizar despesas de confraternizações de fim de ano, registrar presenças por dia, controlar despesas, contribuições e pagamentos, e calcular quanto cada pessoa ou responsável financeiro deve pagar ou receber. Deve funcionar offline após instalada, guardar os dados no IndexedDB do navegador e permitir importar/exportar JSON.
+
+## 2. Problema e objetivo
+
+Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos manuais. A aplicação deve reduzir cálculos manuais e tornar rastreável de onde vêm o total gasto, as cotas e os saldos. Patrocinadores e pessoas que pagam compras para o grupo podem ter crédito e receber reembolso se pagaram mais do que sua cota final.
+
+## 3. Usuários e cenário
+
+- Uma pessoa organizadora cadastra e administra o evento.
+- Participantes podem comparecer em dias diferentes.
+- Pessoas podem ser agrupadas em uma família para fins financeiros. Cada integrante é cadastrado e rateado individualmente; um responsável financeiro agrega as cobranças e créditos da família. Ex.: Vitor/Vitinho participa como uma pessoa, mas o pai Rodrigo é responsável pelo pagamento.
+- Antes do evento, o organizador e pessoas que confirmaram ao menos um dia podem contribuir para formar caixa e pagar o sinal do local. Depois, participantes podem pagar diretamente compras de mercado, padaria etc.; esses pagamentos geram crédito para quem pagou.
+- Há despesas gerais, como local e alimentação. Bebidas alcoólicas ficam fora do MVP.
+- A planilha existente serve somente como referência. Ela reforça o cálculo por pessoa-dia e o registro de pagamentos e saldos.
+
+## 4. Escopo do MVP
+
+### 4.1 Evento, participantes e famílias
+
+- Criar/editar eventos com nome, período e moeda BRL.
+- Cadastrar pessoas individualmente e registrar seus dias de participação.
+- Permitir criar uma família/grupo financeiro e selecionar um responsável financeiro entre os participantes ou organizadores.
+- Consolidar obrigações e créditos dos integrantes sob o responsável financeiro, preservando a visualização individual das cotas.
+- Facilitar o cadastro da lista de convidados com nome e quantidade de dias; gerar texto de lista para compartilhar.
+
+### 4.2 Despesas
+
+- Registrar valor, data, descrição, fornecedor/estabelecimento, categoria, pagador e observações opcionais.
+- Categorias gerais são rateadas por pessoa-dia.
+- Cada lançamento tem um único critério de rateio no MVP. Compras mistas podem ser divididas em linhas/despesas distintas.
+- Exibir totais por fornecedor, categoria e evento.
+
+### 4.3 Caixa, contribuições e pagamentos
+
+- Registrar contribuição recebida de uma pessoa para o caixa comum, com data, valor e observação; exemplo: arrecadação para o sinal da casa.
+- Registrar saída do caixa para pagar o fornecedor. A contribuição é entrada de caixa/crédito de quem contribuiu; a saída registra o custo da despesa. O custo entra uma única vez no rateio.
+- Registrar despesas pagas diretamente por uma pessoa ao fornecedor. O valor é despesa do evento e gera crédito para quem pagou.
+- Registrar pagamentos de acerto entre pessoas, sem contabilizá-los como nova despesa.
+- Manter histórico de parcelas, contribuições, despesas e acertos, e exibir saldo do caixa.
+
+### 4.4 Rateio e relatório
+
+- Calcular cada cota geral proporcionalmente aos dias de participação.
+- Arredondar em centavos e reconciliar o rateio para a soma das cotas corresponder exatamente ao total rateado.
+- Apresentar despesas por fornecedor/categoria, cotas por participante, valores já pagos/contribuídos e saldos individuais.
+- Consolidar saldo pelo responsável financeiro quando aplicável, com detalhes de quais integrantes compõem o saldo.
+- Oferecer três visões/estratégias de acerto: somente listar saldos; sugerir transferências entre devedores e credores minimizando a quantidade de transferências; ou eleger o organizador como centralizador, arrecadando de quem deve e pagando quem tem crédito.
+- Não executar transferências financeiras; apenas apresentar instruções/valores.
+
+### 4.5 WhatsApp
+
+- Gerar mensagens com texto pré-preenchido para lista de convidados/convite, notificações de despesas e relatório de rateio.
+- Abrir o link `wa.me` correspondente para revisão e envio pelo usuário no WhatsApp.
+- Não enviar mensagens automaticamente. Permitir copiar o texto quando o link não puder ser aberto.
+
+### 4.6 Offline, armazenamento e portabilidade
+
+- PWA instalável, com telas e recursos essenciais disponíveis offline após carregamento inicial.
+- Persistência local no IndexedDB; sem conta, backend ou sincronização no MVP.
+- Exportar dados em JSON versionado.
+- Importar JSON validado com duas opções: substituir dados existentes ou mesclar eventos. Mostrar prévia e confirmar resultado antes de gravar; não sobrescrever silenciosamente em caso de JSON inválido/incompatível.
+- Avisar que os dados ficam no navegador/dispositivo e que exportar JSON é necessário para backup e transferência.
+
+## 5. Regras de negócio propostas
+
+1. Uma pessoa-dia é uma unidade de participação. A cota de cada despesa geral é proporcional aos dias de presença.
+2. Pessoas são sempre entidades individuais no rateio; família/responsável financeiro serve para consolidação de pagamentos e créditos.
+3. Pagamento direto ao fornecedor compõe o total gasto e gera crédito para quem pagou.
+4. Contribuição para o caixa não é despesa: aumenta o saldo do caixa e gera crédito para quem contribuiu. Pagamento do fornecedor a partir do caixa registra a despesa e reduz o caixa.
+5. Transferência de acerto entre participantes não altera o total de despesas do evento.
+6. O saldo financeiro de um participante/responsável é o crédito por despesas pagas diretamente e contribuições ao caixa, menos as cotas devidas pelas pessoas sob sua responsabilidade, ajustado por acertos realizados.
+7. Saldos credores recebem reembolso; saldos devedores precisam pagar. O plano de acerto não executa pagamentos.
+8. Usar centavos inteiros para os cálculos monetários.
+9. Impedir divisão por zero e sinalizar despesas sem participantes elegíveis.
+
+## 6. Fluxo principal
+
+1. Criar evento e definir período/dias.
+2. Cadastrar pessoas, famílias, responsáveis financeiros e dias de participação.
+3. Registrar contribuições ao caixa e/ou despesas, identificando pagador e fornecedor.
+4. Registrar despesas de compras feitas diretamente por participantes e pagamentos/acertos recebidos.
+5. Conferir relatório, cotas e saldos e escolher a estratégia de acerto.
+6. Gerar texto/link de WhatsApp para lista, despesa ou rateio e enviar manualmente.
+7. Exportar JSON de backup e consultar relatório mesmo offline.
+
+## 7. Requisitos não funcionais
+
+- Interface responsiva em português do Brasil, com valores em R$.
+- Operação local/offline após primeiro carregamento e instalação da PWA.
+- Persistência transacional IndexedDB e validação antes de alterações/importação.
+- Importação resiliente a JSON inválido/incompatível, sem apagar dados existentes sem escolha explícita.
+- Acessibilidade básica: navegação por teclado, rótulos e erros claros.
+
+## 8. Backlog (fora do MVP)
+
+- Rateio de bebidas alcoólicas por pessoa-dia somente entre consumidores.
+- Importação/migração automática da planilha XLSX (serve somente de referência; JSON é o formato de portabilidade do MVP).
+- Sincronização entre dispositivos, colaboração simultânea, autenticação e servidor.
+- Integrações bancárias, pagamentos reais e envio automático de cobranças/mensagens.
+- Anexar fotos/recibos, salvo priorização posterior.
+
+## 9. Critérios de aceite
+
+- É possível criar evento, pessoas individualizadas, famílias/responsáveis e dias distintos de presença; cotas refletem pessoas-dia e cada pessoa conta individualmente.
+- O saldo consolidado do responsável inclui cotas/créditos dos integrantes associados e permite consultar os valores individuais.
+- Contribuições ao caixa e pagamento posterior ao local podem ser registrados e reconciliados sem duplicar o gasto.
+- Despesas pagas diretamente por participantes aparecem uma vez no total e geram o crédito correto ao pagador.
+- Transferências/acertos não alteram o total de despesas.
+- Relatório rastreia despesas, cotas, pagamentos e saldos por fornecedor/categoria e participante.
+- É possível escolher saldos individuais, transferências minimizadas ou organizador centralizador.
+- Mensagens de lista, despesas e rateio abrem texto pré-preenchido via `wa.me` para o usuário revisar e enviar.
+- Importar JSON permite pré-visualizar e escolher mesclar ou substituir; exportar/reimportar preserva dados e relações.
+- Após carregamento inicial, telas e dados essenciais ficam disponíveis offline em navegador compatível.
+
+## 10. Decisões respondidas e ponto restante
+
+1. **Pessoas/famílias:** pessoas cadastradas separadamente; família opcional com um responsável financeiro e qualquer quantidade de participantes. Adolescentes contam como participantes normais, com pagamentos consolidados no responsável quando necessário.
+2. **Bebidas:** regra desejada para futuro é por pessoa-dia apenas entre consumidores; registrar no backlog e não incluir no MVP.
+3. **Adiantamentos:** usar tanto pagamentos diretos de despesas quanto contribuições ao caixa. Sinal do local é arrecadado de organizador/confirmados e depois pago ao fornecedor.
+4. **Importação JSON:** oferecer mesclar ou substituir com prévia.
+5. **Acerto:** listar saldos e permitir escolha entre minimizar transferências ou centralizar no organizador.
+6. **Planilha anterior:** somente referência; sem migração.
+7. **WhatsApp:** integrar por links `wa.me` para lista/convidados, notificações de despesas e relatório de rateio; envio é ação manual do usuário.
+8. **Dias de participação:** registrar somente a quantidade de dias por pessoa.
+
+## 11. Decisões técnicas propostas
+
+- Blazor WebAssembly publicado como arquivos estáticos, com service worker/PWA.
+- IndexedDB encapsulado por serviço de persistência no cliente.
+- Modelo de dados versionado para IndexedDB e JSON.
+- Camada de domínio independente da UI para cota, arredondamento, caixa, saldos e consolidação por responsável financeiro.
+- Relatórios e links de WhatsApp gerados localmente a partir dos dados persistidos.
+
