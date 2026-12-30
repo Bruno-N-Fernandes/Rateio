@@ -18,7 +18,7 @@
 
 <div class="app-shell">
     <aside class="sidebar">
-        <a class="brand" href="/"><span class="brand-icon">R</span><span><b>Rateio</b><small>Confraternização</small></span></a>
+        <a class="brand" href="./"><span class="brand-icon">R</span><span><b>Rateio</b><small>Confraternização</small></span></a>
         <div class="event-switch"><span class="eyebrow">EVENTO ATUAL</span><select class="event-select" @bind="selectedEventId" @bind:after="EventChanged">@foreach (var ev in data.Events) { <option value="@ev.Id">@ev.Name</option> }</select><small>@Active.DurationDays dias de encontro</small><button class="new-event" @onclick="CreateEvent">＋ Criar evento</button></div>
         <nav>
             <button class="nav-item @(tab == "Resumo" ? "active" : "")" @onclick='() => Select("Resumo")'><span>◫</span> Resumo</button>
@@ -60,16 +60,17 @@
         if (data.Events.Count == 0) data.Events.Add(new EventData());
         var requestedId = EventIdFromUrl(Navigation.Uri);
         selectedEventId = requestedId is Guid id && data.Events.Any(x => x.Id == id) ? id : data.Events[0].Id;
-        tab = TabFromPath(new Uri(Navigation.Uri).AbsolutePath);
+        tab = TabFromUrl(Navigation.Uri);
         loaded = true;
         await Persist();
     }
     private Guid? EventIdFromUrl(string url) { var query = new Uri(url).Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries).Select(part => part.Split('=', 2)).FirstOrDefault(parts => Uri.UnescapeDataString(parts[0]) == "evento"); return query is { Length: > 1 } && Guid.TryParse(Uri.UnescapeDataString(query[1]), out var id) ? id : null; }
-    private void HandleLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs args) { tab = TabFromPath(new Uri(args.Location).AbsolutePath); if (EventIdFromUrl(args.Location) is Guid id && data.Events.Any(x => x.Id == id)) selectedEventId = id; _ = InvokeAsync(StateHasChanged); }
+    private void HandleLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs args) { tab = TabFromUrl(args.Location); if (EventIdFromUrl(args.Location) is Guid id && data.Events.Any(x => x.Id == id)) selectedEventId = id; _ = InvokeAsync(StateHasChanged); }
     private async Task Persist() { if (loaded) await Store.SaveAsync(data); }
     private static string TabFromPath(string path) => path.TrimEnd('/').ToLowerInvariant() switch { "/pessoas" => "Pessoas", "/despesas" => "Despesas", "/caixa" => "Caixa", "/configuracoes" => "Configurações", "/dados" => "Backup", _ => "Resumo" };
+    private string TabFromUrl(string url) { var uri = new Uri(url); var path = uri.AbsolutePath; var basePath = new Uri(Navigation.BaseUri).AbsolutePath; if (basePath != "/" && path.StartsWith(basePath, StringComparison.OrdinalIgnoreCase)) path = "/" + path[basePath.Length..]; return TabFromPath(path); }
     private static string PathFromTab(string value) => value switch { "Pessoas" => "/pessoas", "Despesas" => "/despesas", "Caixa" => "/caixa", "Configurações" => "/configuracoes", "Backup" => "/dados", _ => "/resumo" };
-    private void Select(string value) { tab = value; message = null; Navigation.NavigateTo($"{PathFromTab(value)}?evento={selectedEventId}"); }
+    private void Select(string value) { tab = value; message = null; Navigation.NavigateTo($"{PathFromTab(value).TrimStart('/')}?evento={selectedEventId}"); }
     private void EventChanged() => Navigation.NavigateTo($"{new Uri(Navigation.Uri).AbsolutePath}?evento={selectedEventId}", replace: true);
     private async Task CreateEvent() { var ev = new EventData { Name = $"Confraternização {DateTime.Today.Year + 1}" }; data.Events.Add(ev); selectedEventId = ev.Id; await Persist(); Select("Configurações"); message = "Novo evento criado. Ajuste os dados do evento."; }
 
