@@ -29,7 +29,7 @@ Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos 
 - Criar/editar eventos com nome, período e moeda BRL.
 - Cadastrar pessoas individualmente e registrar seus dias de participação.
 - Exibir a lista de participantes como conteúdo principal; abrir formulários em pop-ups para incluir uma pessoa ou importar uma lista colada.
-- Permitir editar o nome, a quantidade de dias e o responsável financeiro de cada participante.
+- Permitir editar o nome, a quantidade de dias e o responsável financeiro de cada participante. A lista pode ser mostrada na ordem de inclusão ou alfabeticamente; seletores e relatórios de responsáveis financeiros ficam em ordem alfabética.
 - Ao cadastrar, Enter nos campos nome, dias ou responsável salva a pessoa e devolve o foco ao campo de nome.
 - Ao excluir alguém responsável por outras pessoas, perguntar se deve excluir somente essa pessoa (removendo o vínculo financeiro dos demais) ou também todos os participantes vinculados. Bloquear a exclusão que apagaria histórico financeiro ou removeria o organizador sem substituição.
 - Permitir selecionar um responsável financeiro entre as pessoas cadastradas para cada participante; sem seleção, a própria pessoa é responsável.
@@ -47,7 +47,7 @@ Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos 
 
 ### 4.3 Caixa, contribuições e pagamentos
 
-- Registrar contribuição recebida de uma pessoa para o caixa comum, com data, valor e observação; exemplo: arrecadação para o sinal da casa.
+- Registrar contribuição recebida de uma pessoa para o caixa comum, com data, valor e observação; exemplo: arrecadação para o sinal da casa. A contribuição tem tela própria acessível pelo menu interno de Caixa.
 - Registrar saída do caixa para pagar o fornecedor. A contribuição é entrada de caixa/crédito de quem contribuiu; a saída registra o custo da despesa. O custo entra uma única vez no rateio.
 - Registrar despesas pagas diretamente por uma pessoa ao fornecedor. O valor é despesa do evento e gera crédito para quem pagou.
 - Registrar pagamentos de acerto entre pessoas, sem contabilizá-los como nova despesa.
@@ -64,7 +64,7 @@ Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos 
 
 ### 4.5 WhatsApp
 
-- Gerar mensagens com texto pré-preenchido para lista de convidados/convite, notificações de despesas e relatório de rateio.
+- Gerar mensagens com texto pré-preenchido para lista de convidados/convite, notificações de despesas e relatório de rateio. Cada despesa compartilhada usa o formato `- data: valor (pessoa) - descrição;`.
 - Abrir o link `wa.me` correspondente para revisão e envio pelo usuário no WhatsApp.
 - Não enviar mensagens automaticamente. Permitir copiar o texto quando o link não puder ser aberto.
 

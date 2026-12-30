@@ -14,6 +14,7 @@ public sealed class EventData
     public Guid? OrganizerId { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.Today;
     public List<Participant> Participants { get; set; } = [];
+    public bool AlphabetizeParticipants { get; set; }
     public List<Expense> Expenses { get; set; } = [];
     public List<Contribution> Contributions { get; set; } = [];
     public List<Settlement> Settlements { get; set; } = [];
