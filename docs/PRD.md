@@ -149,6 +149,7 @@ Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos 
 ## 11. Decisões técnicas propostas
 
 - Blazor WebAssembly publicado como arquivos estáticos, com service worker/PWA.
+- Publicação automatizada no GitHub Pages por GitHub Actions, com suporte à base de projeto e fallback para as rotas SPA.
 - IndexedDB encapsulado por serviço de persistência no cliente.
 - Modelo de dados versionado para IndexedDB e JSON.
 - Camada de domínio independente da UI para cota, arredondamento, caixa, saldos e consolidação por responsável financeiro.
