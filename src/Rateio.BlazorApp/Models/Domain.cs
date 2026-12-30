@@ -14,7 +14,6 @@ public sealed class EventData
     public Guid? OrganizerId { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.Today;
     public List<Participant> Participants { get; set; } = [];
-    public List<FamilyGroup> Families { get; set; } = [];
     public List<Expense> Expenses { get; set; } = [];
     public List<Contribution> Contributions { get; set; } = [];
     public List<Settlement> Settlements { get; set; } = [];
@@ -25,15 +24,7 @@ public sealed class Participant
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Name { get; set; } = "";
     public int Days { get; set; } = 1;
-    public Guid? FamilyId { get; set; }
     public Guid? FinancialResponsibleId { get; set; }
-}
-
-public sealed class FamilyGroup
-{
-    public Guid Id { get; set; } = Guid.NewGuid();
-    public string Name { get; set; } = "";
-    public Guid ResponsibleId { get; set; }
 }
 
 public sealed class Expense

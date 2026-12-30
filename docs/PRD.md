@@ -12,24 +12,35 @@ Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos 
 
 - Uma pessoa organizadora cadastra e administra o evento.
 - Participantes podem comparecer em dias diferentes.
-- Pessoas podem ser agrupadas em uma família para fins financeiros. Cada integrante é cadastrado e rateado individualmente; um responsável financeiro agrega as cobranças e créditos da família. Ex.: Vitor/Vitinho participa como uma pessoa, mas o pai Rodrigo é responsável pelo pagamento.
+- Cada participante é cadastrado e rateado individualmente. Opcionalmente, um participante pode ter outro participante como responsável financeiro; ex.: Vitinho conta como uma pessoa, mas o pai Rodrigo responde pelo pagamento.
 - Antes do evento, o organizador e pessoas que confirmaram ao menos um dia podem contribuir para formar caixa e pagar o sinal do local. Depois, participantes podem pagar diretamente compras de mercado, padaria etc.; esses pagamentos geram crédito para quem pagou.
 - Há despesas gerais, como local e alimentação. Bebidas alcoólicas ficam fora do MVP.
 - A planilha existente serve somente como referência. Ela reforça o cálculo por pessoa-dia e o registro de pagamentos e saldos.
 
 ## 4. Escopo do MVP
 
-### 4.1 Evento, participantes e famílias
+### 4.0 Configurações do evento
+
+- Manter nome, duração em dias e organizador numa tela própria de configurações, separada do cadastro de participantes.
+- Listar todos os eventos nessa tela; permitir selecionar e editar nome, duração e organizador em um pop-up.
+
+### 4.1 Evento, participantes e responsável financeiro
 
 - Criar/editar eventos com nome, período e moeda BRL.
 - Cadastrar pessoas individualmente e registrar seus dias de participação.
-- Permitir criar uma família/grupo financeiro e selecionar um responsável financeiro entre os participantes ou organizadores.
-- Consolidar obrigações e créditos dos integrantes sob o responsável financeiro, preservando a visualização individual das cotas.
+- Exibir a lista de participantes como conteúdo principal; abrir formulários em pop-ups para incluir uma pessoa ou importar uma lista colada.
+- Permitir editar o nome, a quantidade de dias e o responsável financeiro de cada participante.
+- Ao cadastrar, Enter nos campos nome, dias ou responsável salva a pessoa e devolve o foco ao campo de nome.
+- Ao excluir alguém responsável por outras pessoas, perguntar se deve excluir somente essa pessoa (removendo o vínculo financeiro dos demais) ou também todos os participantes vinculados. Bloquear a exclusão que apagaria histórico financeiro ou removeria o organizador sem substituição.
+- Permitir selecionar um responsável financeiro entre as pessoas cadastradas para cada participante; sem seleção, a própria pessoa é responsável.
+- Uma pessoa que já tenha responsável financeiro não pode ser escolhida como responsável de outra pessoa.
+- Consolidar obrigações e créditos sob o responsável financeiro indicado, preservando a visualização individual das cotas.
 - Facilitar o cadastro da lista de convidados com nome e quantidade de dias; gerar texto de lista para compartilhar.
 
 ### 4.2 Despesas
 
-- Registrar valor, data, descrição, fornecedor/estabelecimento, categoria, pagador e observações opcionais.
+- Registrar valor, data do pagamento, descrição, fornecedor/estabelecimento, categoria, pagador e observações opcionais.
+- Criar e editar lançamentos em pop-up, mantendo a lista de despesas visível na tela.
 - Categorias gerais são rateadas por pessoa-dia.
 - Cada lançamento tem um único critério de rateio no MVP. Compras mistas podem ser divididas em linhas/despesas distintas.
 - Exibir totais por fornecedor, categoria e evento.
@@ -68,19 +79,20 @@ Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos 
 ## 5. Regras de negócio propostas
 
 1. Uma pessoa-dia é uma unidade de participação. A cota de cada despesa geral é proporcional aos dias de presença.
-2. Pessoas são sempre entidades individuais no rateio; família/responsável financeiro serve para consolidação de pagamentos e créditos.
-3. Pagamento direto ao fornecedor compõe o total gasto e gera crédito para quem pagou.
-4. Contribuição para o caixa não é despesa: aumenta o saldo do caixa e gera crédito para quem contribuiu. Pagamento do fornecedor a partir do caixa registra a despesa e reduz o caixa.
-5. Transferência de acerto entre participantes não altera o total de despesas do evento.
-6. O saldo financeiro de um participante/responsável é o crédito por despesas pagas diretamente e contribuições ao caixa, menos as cotas devidas pelas pessoas sob sua responsabilidade, ajustado por acertos realizados.
-7. Saldos credores recebem reembolso; saldos devedores precisam pagar. O plano de acerto não executa pagamentos.
-8. Usar centavos inteiros para os cálculos monetários.
-9. Impedir divisão por zero e sinalizar despesas sem participantes elegíveis.
+2. Pessoas são sempre entidades individuais no rateio; o responsável financeiro indicado serve para consolidar cobranças e créditos.
+3. A relação de responsabilidade tem somente um nível: participantes com responsável financeiro próprio não podem responder por outras pessoas.
+4. Pagamento direto ao fornecedor compõe o total gasto e gera crédito para quem pagou.
+5. Contribuição para o caixa não é despesa: aumenta o saldo do caixa e gera crédito para quem contribuiu. Pagamento do fornecedor a partir do caixa registra a despesa e reduz o caixa.
+6. Transferência de acerto entre participantes não altera o total de despesas do evento.
+7. O saldo financeiro de um participante/responsável é o crédito por despesas pagas diretamente e contribuições ao caixa, menos as cotas devidas pelas pessoas sob sua responsabilidade, ajustado por acertos realizados.
+8. Saldos credores recebem reembolso; saldos devedores precisam pagar. O plano de acerto não executa pagamentos.
+9. Usar centavos inteiros para os cálculos monetários.
+10. Impedir divisão por zero e sinalizar despesas sem participantes elegíveis.
 
 ## 6. Fluxo principal
 
 1. Criar evento e definir período/dias.
-2. Cadastrar pessoas, famílias, responsáveis financeiros e dias de participação.
+2. Cadastrar pessoas, indicar responsáveis financeiros e registrar dias de participação.
 3. Registrar contribuições ao caixa e/ou despesas, identificando pagador e fornecedor.
 4. Registrar despesas de compras feitas diretamente por participantes e pagamentos/acertos recebidos.
 5. Conferir relatório, cotas e saldos e escolher a estratégia de acerto.
@@ -90,6 +102,7 @@ Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos 
 ## 7. Requisitos não funcionais
 
 - Interface responsiva em português do Brasil, com valores em R$.
+- Cada tela principal deve ter uma rota Blazor própria e compartilhável, preservando o evento selecionado no link.
 - Operação local/offline após primeiro carregamento e instalação da PWA.
 - Persistência transacional IndexedDB e validação antes de alterações/importação.
 - Importação resiliente a JSON inválido/incompatível, sem apagar dados existentes sem escolha explícita.
@@ -105,8 +118,14 @@ Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos 
 
 ## 9. Critérios de aceite
 
-- É possível criar evento, pessoas individualizadas, famílias/responsáveis e dias distintos de presença; cotas refletem pessoas-dia e cada pessoa conta individualmente.
-- O saldo consolidado do responsável inclui cotas/créditos dos integrantes associados e permite consultar os valores individuais.
+- É possível criar evento, cadastrar pessoas individualmente, indicar responsáveis financeiros e registrar dias de presença; cotas refletem pessoa-dia.
+- Pessoas que já têm responsável financeiro não aparecem como opção para assumir outras pessoas.
+- É possível corrigir nome, dias e responsável financeiro de uma pessoa já cadastrada.
+- A lista de pessoas e a lista de despesas são as telas principais de seus menus; os formulários de inclusão em lote, cadastro individual e lançamento/edição de despesa abrem em pop-ups.
+- Nome, duração e organizador do evento são configurados numa tela separada da lista de pessoas.
+- Configurações lista todos os eventos e abre seus dados editáveis num pop-up.
+- Resumo, Pessoas, Despesas, Caixa, Configurações e Importar/exportar têm rotas próprias, e a rota inclui o evento selecionado.
+- O saldo consolidado do responsável inclui cotas/créditos das pessoas atribuídas e permite consultar os valores individuais.
 - Contribuições ao caixa e pagamento posterior ao local podem ser registrados e reconciliados sem duplicar o gasto.
 - Despesas pagas diretamente por participantes aparecem uma vez no total e geram o crédito correto ao pagador.
 - Transferências/acertos não alteram o total de despesas.
@@ -118,7 +137,7 @@ Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos 
 
 ## 10. Decisões respondidas e ponto restante
 
-1. **Pessoas/famílias:** pessoas cadastradas separadamente; família opcional com um responsável financeiro e qualquer quantidade de participantes. Adolescentes contam como participantes normais, com pagamentos consolidados no responsável quando necessário.
+1. **Responsável financeiro:** cada pessoa é cadastrada separadamente. Uma pessoa pode ser indicada como responsável financeiro de outra somente se não tiver responsável próprio; adolescentes contam normalmente no rateio, mas seus pagamentos podem ficar com o responsável indicado.
 2. **Bebidas:** regra desejada para futuro é por pessoa-dia apenas entre consumidores; registrar no backlog e não incluir no MVP.
 3. **Adiantamentos:** usar tanto pagamentos diretos de despesas quanto contribuições ao caixa. Sinal do local é arrecadado de organizador/confirmados e depois pago ao fornecedor.
 4. **Importação JSON:** oferecer mesclar ou substituir com prévia.
@@ -134,4 +153,3 @@ Hoje o controle é feito em planilha, com diárias, compras, parcelas e acertos 
 - Modelo de dados versionado para IndexedDB e JSON.
 - Camada de domínio independente da UI para cota, arredondamento, caixa, saldos e consolidação por responsável financeiro.
 - Relatórios e links de WhatsApp gerados localmente a partir dos dados persistidos.
-
